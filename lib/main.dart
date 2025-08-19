@@ -448,6 +448,8 @@ class _EntryPortalState extends State<EntryPortal>
       }
 
       final data = _ctx!.toJson(token: _fcmToken);
+
+      print("Dload "+data.toString());
       if (!_webIsReady) return;
       await _webCtrl.evaluateJavascript(
         source: '''
@@ -461,12 +463,7 @@ class _EntryPortalState extends State<EntryPortal>
     }
   }
 
-  final List<ContentBlocker> _adBlockers = [
-    ContentBlocker(
-      trigger: ContentBlockerTrigger(urlFilter: ".*.doubleclick.net/.*"),
-      action: ContentBlockerAction(type: ContentBlockerActionType.BLOCK),
-    ),
-  ];
+
 
   @override
   Widget build(BuildContext context) {
@@ -518,7 +515,7 @@ class _EntryPortalState extends State<EntryPortal>
                         setState(() {
                           _savedataHandled = true;
                         });
-                        Navigator.pushAndRemoveUntil(
+                       Navigator.pushAndRemoveUntil(
                           context,
                           MaterialPageRoute(
                               builder: (context) => RetroWebScreen()),

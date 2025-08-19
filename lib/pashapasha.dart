@@ -93,7 +93,7 @@ class _HyperRouteShellState extends State<HyperRouteShell> with WidgetsBindingOb
       // placeholder для трекинга
     });
     Future.delayed(const Duration(seconds: 6), () {
-      _emitRawJsonToJs();
+     // _emitRawJsonToJs();
     });
 
     // фоновая подстраховка выключения лоадера
@@ -156,7 +156,7 @@ class _HyperRouteShellState extends State<HyperRouteShell> with WidgetsBindingOb
   void _wireAppsFlyer() {
     final AppsFlyerOptions opts = AppsFlyerOptions(
       afDevKey: "qsBLmy7dAXDQhowM8V3ca4",
-      appId: "6745261464",
+      appId: "6749950299",
       showDebug: true,
     );
     _af = AppsflyerSdk(opts);
@@ -393,7 +393,9 @@ class _HyperRouteShellState extends State<HyperRouteShell> with WidgetsBindingOb
   Widget build(BuildContext context) {
     _wireNotificationTapChannel();
     return Scaffold(
+      backgroundColor: const Color(0xFF1A1A22),
       body: Stack(
+
         alignment: Alignment.center,
         children: [
           InAppWebView(
